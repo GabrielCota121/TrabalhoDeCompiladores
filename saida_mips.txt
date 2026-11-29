@@ -3,7 +3,6 @@
     _newline: .asciiz "\n"
     _msg_div: .asciiz "Erro: divisao por zero\n"
     .align 2
-    g_vet: .word 0
 
 .text
 .globl main
@@ -19,8 +18,8 @@ _div_zero:
     li $v0, 10
     syscall
 
-# Funcao: mdc
-f_mdc:
+# Funcao: fatorial
+f_fatorial:
     subu $sp, $sp, 8
     sw $fp, 4($sp)
     sw $ra, 0($sp)
@@ -30,16 +29,14 @@ f_mdc:
     lw $t0, 0($t2)
     subu $sp, $sp, 4
     sw $t0, 0($sp)
-    li $t0, 0
+    li $t0, 1
     lw $t1, 0($sp)
     addu $sp, $sp, 4
-    seq $t0, $t1, $t0
+    sle $t0, $t1, $t0
     beq $t0, $zero, L_else_0
-    li $t2, 12
-    addu $t2, $fp, $t2
-    lw $t0, 0($t2)
+    li $t0, 1
     move $v0, $t0
-    j f_mdc_fim
+    j f_fatorial_fim
     j L_endif_1
 L_else_0:
     li $t2, 8
@@ -47,44 +44,27 @@ L_else_0:
     lw $t0, 0($t2)
     subu $sp, $sp, 4
     sw $t0, 0($sp)
-    li $t2, 12
-    addu $t2, $fp, $t2
-    lw $t0, 0($t2)
-    subu $sp, $sp, 4
-    sw $t0, 0($sp)
-    li $t2, 12
-    addu $t2, $fp, $t2
-    lw $t0, 0($t2)
-    subu $sp, $sp, 4
-    sw $t0, 0($sp)
     li $t2, 8
     addu $t2, $fp, $t2
     lw $t0, 0($t2)
-    lw $t1, 0($sp)
-    addu $sp, $sp, 4
-    beq $t0, $zero, _div_zero
-    div $t1, $t0
-    mflo $t0
     subu $sp, $sp, 4
     sw $t0, 0($sp)
-    li $t2, 8
-    addu $t2, $fp, $t2
-    lw $t0, 0($t2)
-    lw $t1, 0($sp)
-    addu $sp, $sp, 4
-    mul $t0, $t1, $t0
+    li $t0, 1
     lw $t1, 0($sp)
     addu $sp, $sp, 4
     subu $t0, $t1, $t0
     subu $sp, $sp, 4
     sw $t0, 0($sp)
-    jal f_mdc
-    addu $sp, $sp, 8
+    jal f_fatorial
+    addu $sp, $sp, 4
     move $t0, $v0
+    lw $t1, 0($sp)
+    addu $sp, $sp, 4
+    mul $t0, $t1, $t0
     move $v0, $t0
-    j f_mdc_fim
+    j f_fatorial_fim
 L_endif_1:
-f_mdc_fim:
+f_fatorial_fim:
     move $sp, $fp
     lw $ra, 0($sp)
     lw $fp, 4($sp)
@@ -97,21 +77,13 @@ f_main:
     sw $fp, 4($sp)
     sw $ra, 0($sp)
     move $fp, $sp
-    subu $sp, $sp, 8
-    li $t0, 14
     subu $sp, $sp, 4
-    sw $t0, 0($sp)
-    li $t2, -4
-    addu $t2, $fp, $t2
-    lw $t0, 0($sp)
-    addu $sp, $sp, 4
-    sw $t0, 0($t2)
     li $v0, 5
     syscall
     move $t0, $v0
     subu $sp, $sp, 4
     sw $t0, 0($sp)
-    li $t2, -8
+    li $t2, -4
     addu $t2, $fp, $t2
     lw $t0, 0($sp)
     addu $sp, $sp, 4
@@ -121,32 +93,9 @@ f_main:
     lw $t0, 0($t2)
     subu $sp, $sp, 4
     sw $t0, 0($sp)
-    li $t2, -8
-    addu $t2, $fp, $t2
-    lw $t0, 0($t2)
-    subu $sp, $sp, 4
-    sw $t0, 0($sp)
-    jal f_mdc
-    addu $sp, $sp, 8
-    move $t0, $v0
-    subu $sp, $sp, 4
-    sw $t0, 0($sp)
-    la $t2, g_vet
-    lw $t0, 0($sp)
+    jal f_fatorial
     addu $sp, $sp, 4
-    sw $t0, 0($t2)
-    li $t0, 0
-    beq $t0, $zero, L_endif_3
-    li $t0, 0
-    move $a0, $t0
-    li $v0, 1
-    syscall
-    la $a0, _newline
-    li $v0, 4
-    syscall
-L_endif_3:
-    la $t2, g_vet
-    lw $t0, 0($t2)
+    move $t0, $v0
     move $a0, $t0
     li $v0, 1
     syscall
